@@ -194,6 +194,7 @@ function renderSeeds() {
 		return;
 	}
 
+	// TODO: update this to use an html template
 	seeds.forEach(seed => {
 		const isInPear = assignedIds.has(seed.id);
 		const li = document.createElement('li');
@@ -285,6 +286,10 @@ function shuffle(array) {
 	return shuffled;
 }
 
+/*
+	TODO:
+		-simplify sorting alogrythm: right now it shuffles everybody up by moving them around the array. all we need to do is assign a random number to each individual and then sort on that number and assign each tuple as a pair
+*/
 function createRandomPairs() {
 	// Get seeds from locked pears (they stay put)
 	const lockedPearSeeds = new Set(pears
@@ -351,6 +356,7 @@ function togglePearOOO(pearId) {
 	renderPears();
 }
 
+// TODO: update to use html template, need an OOO variant and a standard
 function renderPears() {
 	const fragment = document.createDocumentFragment();
 	const newZone = document.createElement('div');
